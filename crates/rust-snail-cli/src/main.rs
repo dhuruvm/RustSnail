@@ -324,22 +324,18 @@ fn main() -> anyhow::Result<()> {
 fn print_root_help() {
     let terminal = console::Term::stdout();
     let styled = terminal.is_term();
-    let title = if styled {
-        style("RUST SNAIL")
-            .fg(console::Color::Color256(208))
-            .bold()
-            .to_string()
-    } else {
-        "RUST SNAIL".to_string()
-    };
+    let title = terminal_text("RUST SNAIL", 208, styled, true);
+    let version = terminal_text(env!("CARGO_PKG_VERSION"), 81, styled, true);
     println!();
-    println!("  {title}  {}", env!("CARGO_PKG_VERSION"));
-    println!("  Application toolkit for focused, structured Rust web projects");
+    println!("  ╭─ {title} ────────────────────────────── {version} ─╮");
+    println!("  │                                      _.--.  │");
+    println!("  │  STRUCTURED RUST APPLICATION TOOLKIT    \\  │");
+    println!("  │                                      (●  ) │");
+    println!("  ╰──────────────────────────────────────────────╯");
     println!();
     println!(
-        "  {}  {}",
-        section_label("USAGE", styled),
-        "rust-snail <COMMAND> [OPTIONS]"
+        "  {}  rust-snail <COMMAND> [OPTIONS]",
+        section_label("USAGE", styled)
     );
     println!("       rust-snail <COMMAND> --help");
     println!();
@@ -360,9 +356,7 @@ fn print_root_help() {
     );
     println!();
     println!("  {}", section_label("QUICK START", styled));
-    println!("    rust-snail new my-app");
-    println!("    cd my-app");
-    println!("    rust-snail dev");
+    println!("    rust-snail new my-app && cd my-app && rust-snail dev");
     println!();
     println!("  {}", section_label("GLOBAL OPTIONS", styled));
     println!("    -h, --help       Print this help");
@@ -372,6 +366,18 @@ fn print_root_help() {
     println!("    rust-snail new --help");
     println!("    rust-snail completions --help");
     println!();
+}
+
+fn terminal_text(text: &str, color: u8, styled: bool, bold: bool) -> String {
+    if styled {
+        let mut value = style(text).fg(console::Color::Color256(color));
+        if bold {
+            value = value.bold();
+        }
+        value.to_string()
+    } else {
+        text.to_string()
+    }
 }
 
 fn section_label(label: &str, styled: bool) -> String {
@@ -389,39 +395,29 @@ fn print_command(command: &str, arguments: &str, description: &str) {
 fn print_welcome() {
     let terminal = console::Term::stdout();
     let styled = terminal.is_term();
-    let orange = console::Color::Color256(208);
-    let title = if styled {
-        style("RUST SNAIL").fg(orange).bold().to_string()
-    } else {
-        "RUST SNAIL".to_string()
-    };
+    let title = terminal_text("RUST SNAIL", 208, styled, true);
+    let version = terminal_text(env!("CARGO_PKG_VERSION"), 81, styled, true);
     println!();
-    println!("  {}  {}", title, style(env!("CARGO_PKG_VERSION")).dim());
-    println!(
-        "  {}",
-        if styled {
-            style("A structured, friendly Rust application toolkit")
-                .fg(console::Color::Cyan)
-                .to_string()
-        } else {
-            "A structured, friendly Rust application toolkit".to_string()
-        }
-    );
+    println!("  ╭─ {title} ────────────────────────────── {version} ─╮");
+    println!("  │                                      _.--.  │");
+    println!("  │  STRUCTURED RUST APPLICATION TOOLKIT    \\  │");
+    println!("  │                                      (●  ) │");
+    println!("  ╰──────────────────────────────────────────────╯");
     println!();
-    println!("  {}", style("CREATE").bold().cyan());
-    println!("    rust-snail new my-app              Create a new application");
-    println!("    rust-snail new my-app --dry-run    Preview the scaffold");
+    println!("  {}", section_label("CREATE", styled));
+    println!("    rust-snail new <name>             Create a new application");
+    println!("    rust-snail new <name> --dry-run   Preview the scaffold");
     println!();
-    println!("  {}", style("BUILD").bold().cyan());
-    println!("    rust-snail dev                     Run the development application");
-    println!("    rust-snail migrate                 Migration workflow");
+    println!("  {}", section_label("BUILD", styled));
+    println!("    rust-snail dev                    Run the development application");
+    println!("    rust-snail migrate                Migration workflow");
     println!();
-    println!("  {}", style("INSPECT").bold().cyan());
-    println!("    rust-snail routes                  Print application routes");
-    println!("    rust-snail doctor                  Diagnose environment");
-    println!("    rust-snail completions powershell  Generate shell completion");
+    println!("  {}", section_label("INSPECT", styled));
+    println!("    rust-snail routes                 Print application routes");
+    println!("    rust-snail doctor                 Diagnose environment");
+    println!("    rust-snail completions powershell Generate shell completion");
     println!();
-    println!("  {}", style("QUICK START").bold().cyan());
+    println!("  {}", section_label("QUICK START", styled));
     println!("    rust-snail new my-app && cd my-app && rust-snail dev");
     println!();
     println!("  More: rust-snail --help");
