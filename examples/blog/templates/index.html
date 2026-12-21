@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rust Snail Blog</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header><h1>Rust Snail</h1><p>A production-oriented Rust web application.</p></header>
+  {% match session_email %}
+    {% when Some with (email) %}
+      <p>Signed in as {{ email }}</p>
+      <form method="post" action="/posts">
+        <input name="title" required maxlength="200" placeholder="Post title">
+        <textarea name="body" required maxlength="20000" placeholder="Write something…"></textarea>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token.as_deref().unwrap_or("") }}">
+        <button type="submit">Publish</button>
+      </form>
+      <form method="post" action="/logout"><button type="submit">Logout</button></form>
+    {% when None %}
+      <form method="post" action="/register">
+        <input name="email" type="email" required maxlength="254" placeholder="Email">
+        <input name="password" type="password" required minlength="12" placeholder="Password (12+ characters)">
+        <button type="submit">Register</button>
+      </form>
+      <form method="post" action="/login">
+        <input name="email" type="email" required maxlength="254" placeholder="Email">
+        <input name="password" type="password" required minlength="12" placeholder="Password">
+        <button type="submit">Login</button>
+      </form>
+  {% endmatch %}
+  <details>
+    <summary>Password reset request</summary>
+    <form method="post" action="/password-reset">
+      <input name="email" type="email" required placeholder="Email">
+      <button type="submit">Request reset</button>
+    </form>
+  </details>
+  {% for post in posts %}
+    <article><h2>{{ post.title }}</h2><p>{{ post.body }}</p></article>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endfor %}
+</body>
+</html>
